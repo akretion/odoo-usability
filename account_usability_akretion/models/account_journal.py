@@ -25,7 +25,7 @@ class AccountJournal(models.Model):
     @api.depends('name', 'currency_id', 'company_id', 'code')
     @api.depends_context('journal_show_code_only')
     def _compute_display_name(self):
-        if self._context.get('journal_show_code_only'):
+        if self.env.context.get('journal_show_code_only'):
             for journal in self:
                 journal.display_name = journal.code
         else:
