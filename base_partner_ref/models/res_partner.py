@@ -3,49 +3,49 @@
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 
 from odoo import api, fields, models
-import re
 
 
 class ResPartner(models.Model):
-    _inherit = 'res.partner'
+    _inherit = "res.partner"
 
     ref = fields.Char(copy=False)  # To avoid blocking duplicate
 
-    _sql_constraints = [(
-        'ref_unique',
-        'unique(ref)',
-        'A partner already exists with this internal reference!'
-        )]
+    _ref_unique = models.Constraint(
+        "UNIQUE (ref)",
+        "A partner already exists with this internal reference.",
+    )
 
     # add 'ref' in depends
-    @api.depends('ref')
-    @api.depends_context('no_partner_ref')
+    @api.depends("ref")
+    @api.depends_context("no_partner_ref")
     def _compute_display_name(self):
         super()._compute_display_name()
 
-    @api.depends('ref')
-    # This field is stored => no @api.depends_context('no_partner_ref')
+    @api.depends("ref", "parent_id.ref")
     def _compute_complete_name(self):
         super()._compute_complete_name()
 
     def _get_complete_name(self):
+        """Copy of native method, adding partner's and parent's ref"""
         self.ensure_one()
         displayed_types = self._complete_name_displayed_types
-        type_description = dict(self._fields['type']._description_selection(self.env))
-        name = self.name or ''
+        type_description = dict(self._fields["type"]._description_selection(self.env))
+        name = self.name or ""
+
         # START modif of native method
-        if not self._context.get('no_partner_ref') and self.ref:
-            name = "[%s] %s" % (self.ref, name)
+        if (
+            not self.env.context.get("no_partner_ref")
+            and self.ref
+            and (name or self.type not in displayed_types)
+        ):
+            name = f"[{self.ref}] {name}"
         # END modif of native method
-        if self.company_name or self.parent_id:
+
+        if self.parent_id:
             if not name and self.type in displayed_types:
                 name = type_description[self.type]
-            if not self.is_company:
+            if not self.is_company and not self.env.context.get(
+                "partner_display_name_hide_company"
+            ):
                 name = f"{self.commercial_company_name or self.sudo().parent_id.name}, {name}"
-                # START modif of native method
-                if not self._context.get('no_partner_ref') and self.parent_id.ref:
-                    name = f"[{self.parent_id.ref}] {name}"
-                # END modif of native method
         return name.strip()
-
-    # native _rec_names_search contains "ref", so no need to inherit name_search()

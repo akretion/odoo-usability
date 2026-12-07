@@ -6,25 +6,14 @@
 -->
 
 <odoo>
-
-<record id="view_partner_form" model="ir.ui.view">
-    <field name="name">Move ref in partner form to make it more visible</field>
-    <field name="model">res.partner</field>
-    <field name="inherit_id" ref="base.view_partner_form"/>
-    <field name="priority">1000</field>  <!-- inherit after l10n_fr -->
-    <field name="arch" type="xml">
-        <div class="o_address_format" position="after">
-            <field name="ref"/>
-        </div>
-        <xpath expr="//page[@name='sales_purchases']//field[@name='ref']" position="attributes">
-            <attribute name="invisible">1</attribute>
-        </xpath>
-    </field>
-</record>
-
-<!--
-Tree view: ref is added by base_usability with optional="hide"
-Kanban view: it displays the field 'display_name', which has the [ref] prefix
--->
-
+    <record id="view_partner_form" model="ir.ui.view">
+        <field name="name">res.partner.form.usability.ref</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <div name="identifiers" position="before">
+                <field name="ref" position="move" />
+            </div>
+        </field>
+    </record>
 </odoo>

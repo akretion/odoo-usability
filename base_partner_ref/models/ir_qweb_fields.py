@@ -4,7 +4,7 @@ from odoo import api, models
 
 
 class ContactConverter(models.AbstractModel):
-    _inherit = 'ir.qweb.field.contact'
+    _inherit = "ir.qweb.field.contact"
 
     @api.model
     def value_to_html(self, value, options):
@@ -16,10 +16,10 @@ class ContactConverter(models.AbstractModel):
 
 
 class Many2OneConverter(models.AbstractModel):
-    _inherit = 'ir.qweb.field.many2one'
+    _inherit = "ir.qweb.field.many2one"
 
     @api.model
     def value_to_html(self, value, options):
-        if value and value._name == 'res.partner':
+        if value and value._name == "res.partner":
             value = value.with_context(no_partner_ref=True)
         return super().value_to_html(value, options)

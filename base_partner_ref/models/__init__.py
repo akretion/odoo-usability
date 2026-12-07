@@ -1,2 +1,1 @@
-from . import ir_qweb_fields
-from . import res_partner
+from . import ir_qweb_fields, res_partner
