@@ -1,0 +1,1 @@
+Replace default kanban view by list view for product menu in stock main menu.
