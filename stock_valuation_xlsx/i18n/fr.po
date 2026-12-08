@@ -4,10 +4,10 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Odoo Server 16.0\n"
+"Project-Id-Version: Odoo Server 17.0+e\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2024-12-20 15:47+0000\n"
-"PO-Revision-Date: 2024-12-20 15:47+0000\n"
+"POT-Creation-Date: 2026-12-08 10:09+0000\n"
+"PO-Revision-Date: 2026-12-08 10:09+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -270,25 +270,18 @@ msgstr "Date de l'inventaire : %s"
 #: model:ir.actions.act_window,name:stock_valuation_xlsx.stock_valuation_xlsx_action
 #: model:ir.ui.menu,name:stock_valuation_xlsx.stock_valuation_xlsx_menu
 msgid "Inventory Valuation"
-msgstr "Valorisation du stock"
+msgstr "Valorisation des stocks"
 
 #. module: stock_valuation_xlsx
 #: model:ir.actions.act_window,name:stock_valuation_xlsx.stock_variation_xlsx_action
 #: model:ir.ui.menu,name:stock_valuation_xlsx.stock_variation_xlsx_menu
 msgid "Inventory Variation"
-msgstr "Variation du stock"
+msgstr "Variation des stocks"
 
 #. module: stock_valuation_xlsx
 #: model:ir.model.fields,field_description:stock_valuation_xlsx.field_stock_expiry_depreciation_rule__name
 msgid "Label"
 msgstr "Libellé"
-
-#. module: stock_valuation_xlsx
-#: model:ir.model.fields,field_description:stock_valuation_xlsx.field_stock_expiry_depreciation_rule____last_update
-#: model:ir.model.fields,field_description:stock_valuation_xlsx.field_stock_valuation_xlsx____last_update
-#: model:ir.model.fields,field_description:stock_valuation_xlsx.field_stock_variation_xlsx____last_update
-msgid "Last Modified on"
-msgstr "Dernière modification le"
 
 #. module: stock_valuation_xlsx
 #: model:ir.model.fields,field_description:stock_valuation_xlsx.field_stock_expiry_depreciation_rule__write_uid
@@ -572,11 +565,11 @@ msgstr "La date de fin doit être dans le passé."
 #: model_terms:ir.ui.view,arch_db:stock_valuation_xlsx.stock_valuation_xlsx_form
 #: model_terms:ir.ui.view,arch_db:stock_valuation_xlsx.stock_variation_xlsx_form
 msgid ""
-"The generated XLSX report has the valuation of stockable products located on"
-" the selected stock locations (and their childrens)."
+"The generated XLSX report has the valuation of stockable products located on\n"
+"                        the selected stock locations (and their childrens)."
 msgstr ""
-"Le rapport XLSX généré contient la valorisation des produits stockables "
-"situés dans les emplacements de stock sélectionnés (et leurs enfants)."
+"Le rapport XLSX généré contient la valorisation des produits stockables situés sur\n"
+"                        les emplacements de stock sélectionnés (et leurs sous-emplacements)."  
 
 #. module: stock_valuation_xlsx
 #. odoo-python
