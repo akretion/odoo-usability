@@ -141,3 +141,37 @@ msgstr ""
 " en utilisant une nomenclature qui a le même type d'opération. Cela permet "
 "de définir des règles de stock qui génèrent des ordres de fabrication avec "
 "différentes nomenclatures."
+
+#. module: mrp_usability
+#. odoo-python
+#: code:addons/mrp_usability/models/mrp_production.py:0
+#, python-format
+msgid ""
+"%(old_product)s → %(product)s: replaced component (%(old_qty)s → %(qty)s)"
+msgstr "%(old_product)s → %(product)s : composant remplacé (%(old_qty)s → %(qty)s)"
+
+#. module: mrp_usability
+#. odoo-python
+#: code:addons/mrp_usability/models/mrp_production.py:0
+#, python-format
+msgid "%(product)s: new component (%(qty)s)"
+msgstr "%(product)s : nouveau composant (%(qty)s)"
+
+#. module: mrp_usability
+#. odoo-python
+#: code:addons/mrp_usability/models/mrp_production.py:0
+#, python-format
+msgid "%(product)s: quantity %(old_qty)s → %(qty)s"
+msgstr "%(product)s : quantité %(old_qty)s → %(qty)s"
+
+#. module: mrp_usability
+#. odoo-python
+#: code:addons/mrp_usability/models/mrp_production.py:0
+#, python-format
+msgid "%(product)s: removed component (%(qty)s)"
+msgstr "%(product)s : composant supprimé (%(qty)s)"
+
+#. module: mrp_usability
+#: model_terms:ir.ui.view,arch_db:mrp_usability.track_production_components
+msgid "<strong>The components have changed.</strong>"
+msgstr "<strong>Les composants ont été modifiés.</strong>"

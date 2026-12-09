@@ -4,7 +4,7 @@
 
 {
     'name': 'MRP Usability',
-    'version': '16.0.1.0.0',
+    'version': '16.0.1.1.0',
     'category': 'Manufacturing',
     'license': 'AGPL-3',
     'summary': 'Usability improvements on manufacturing',
