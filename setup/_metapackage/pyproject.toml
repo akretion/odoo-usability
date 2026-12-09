@@ -1,6 +1,6 @@
 [project]
 name = "odoo-addons-akretion-odoo-usability"
-version = "18.0.20261102.0"
+version = "18.0.20261209.0"
 dependencies = [
     "odoo-addon-account_bank_journal_balance==18.0.*",
     "odoo-addon-account_bank_reconciliation_summary_xlsx==18.0.*",
@@ -25,6 +25,7 @@ dependencies = [
     "odoo-addon-mail_usability_akretion==18.0.*",
     "odoo-addon-mass_mailing_usability_akretion==18.0.*",
     "odoo-addon-mrp_usability_akretion==18.0.*",
+    "odoo-addon-partner_format_clean==18.0.*",
     "odoo-addon-partner_products_shortcut==18.0.*",
     "odoo-addon-partner_tree_default_account==18.0.*",
     "odoo-addon-partner_tree_default_base==18.0.*",
