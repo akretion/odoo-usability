@@ -45,4 +45,15 @@
     </field>
 </record>
 
+<!-- Note logged in the chatter when the components change
+     (see mrp.production._track_components_finalize) -->
+<template id="track_production_components">
+    <div>
+        <strong>The components have changed.</strong>
+        <ul>
+            <li t-foreach="lines" t-as="line" t-out="line"/>
+        </ul>
+    </div>
+</template>
+
 </odoo>
