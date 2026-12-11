@@ -10,6 +10,7 @@ msgstr ""
 "PO-Revision-Date: 2026-03-05 10:44+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
+"Language: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
@@ -19,16 +20,11 @@ msgstr ""
 #. odoo-python
 #: code:addons/account_usability_akretion/wizards/account_group_generate.py:0
 msgid ""
-"%d account groups already exists in company '%s'. This wizard is designed to"
-" generate account groups from scratch."
+"%d account groups already exists in company '%s'. This wizard is designed to "
+"generate account groups from scratch."
 msgstr ""
 "%d groupes de comptes existent déjà dans la société '%s'. Cet assistant est "
 "conçu pour créer des groupes de comptes à partir de zéro."
-
-#. module: account_usability_akretion
-#: model_terms:ir.ui.view,arch_db:account_usability_akretion.account_journal_dashboard_kanban_view
-msgid "<span>Balance in GL</span>"
-msgstr "<span>Solde comptable</span>"
 
 #. module: account_usability_akretion
 #: model:ir.model.fields,field_description:account_usability_akretion.field_account_bank_statement_line__search_account_id
@@ -46,6 +42,12 @@ msgstr "Groupes de comptes"
 #: model:ir.model,name:account_usability_akretion.model_account_move_reversal
 msgid "Account Move Reversal"
 msgstr "Extourne de l'écriture comptable"
+
+#. module: account_usability_akretion
+#. odoo-python
+#: code:addons/account_usability_akretion/models/account_move.py:0
+msgid "All the invoice lines have been deleted."
+msgstr "Toutes les lignes de la facture ont été supprimées."
 
 #. module: account_usability_akretion
 #: model:ir.model.fields,field_description:account_usability_akretion.field_account_move_reversal__already_reversed_warning
@@ -66,18 +68,15 @@ msgstr "Compte analytique"
 
 #. module: account_usability_akretion
 #: model_terms:ir.ui.view,arch_db:account_usability_akretion.view_move_form
-msgid "Are you sure you want to cancel this invoice?"
-msgstr "Êtes-vous sûr de vouloir annuler cette facture ?"
-
-#. module: account_usability_akretion
-#: model_terms:ir.ui.view,arch_db:account_usability_akretion.view_move_form
 msgid "Are you sure you want to cancel this journal entry?"
 msgstr "Êtes-vous sûr de vouloir annuler cette pièce comptable ?"
 
 #. module: account_usability_akretion
-#: model:ir.model.fields,field_description:account_usability_akretion.field_account_journal__dashboard_default_account_balance
-msgid "Balance in GL"
-msgstr "Solde comptable"
+#: model_terms:ir.ui.view,arch_db:account_usability_akretion.view_move_form
+msgid "Are you sure you want to delete all the lines of this vendor bill?"
+msgstr ""
+"Êtes-vous sûr de vouloir supprimer toutes les lignes de cette facture "
+"fournisseur ?"
 
 #. module: account_usability_akretion
 #: model:ir.ui.menu,name:account_usability_akretion.res_partner_bank_account_config_menu
@@ -97,7 +96,7 @@ msgstr "Annuler"
 #. module: account_usability_akretion
 #: model_terms:ir.ui.view,arch_db:account_usability_akretion.view_account_search
 msgid "Code"
-msgstr ""
+msgstr "Code"
 
 #. module: account_usability_akretion
 #: model_terms:ir.ui.view,arch_db:account_usability_akretion.view_account_invoice_filter
@@ -110,9 +109,14 @@ msgid "Companies"
 msgstr "Sociétés"
 
 #. module: account_usability_akretion
+#: model:ir.model.fields,field_description:account_usability_akretion.field_account_journal__company_currency_id
+msgid "Company Currency"
+msgstr "Devise de la société"
+
+#. module: account_usability_akretion
 #: model:ir.model,name:account_usability_akretion.model_res_partner
 msgid "Contact"
-msgstr ""
+msgstr "Contact"
 
 #. module: account_usability_akretion
 #: model:ir.model.fields,field_description:account_usability_akretion.field_account_invoice_mark_sent__create_uid
@@ -128,6 +132,11 @@ msgstr "Créé le"
 #: model_terms:ir.ui.view,arch_db:account_usability_akretion.view_account_move_line_filter
 msgid "Debit or Credit"
 msgstr "Débit ou crédit"
+
+#. module: account_usability_akretion
+#: model_terms:ir.ui.view,arch_db:account_usability_akretion.view_move_form
+msgid "Delete all Lines"
+msgstr "Supprimer toutes les lignes"
 
 #. module: account_usability_akretion
 #: model:ir.model.fields,field_description:account_usability_akretion.field_account_invoice_mark_sent__display_name
@@ -190,12 +199,22 @@ msgstr "Masquer et désactiver le solde du relevé de compte"
 #. module: account_usability_akretion
 #: model:ir.model.fields,field_description:account_usability_akretion.field_account_invoice_mark_sent__id
 msgid "ID"
-msgstr ""
+msgstr "ID"
+
+#. module: account_usability_akretion
+#: model_terms:ir.ui.view,arch_db:account_usability_akretion.account_journal_dashboard_kanban_view
+msgid "Inbound Payments"
+msgstr "Paiements entrants"
+
+#. module: account_usability_akretion
+#: model:ir.model.fields,field_description:account_usability_akretion.field_account_journal__inbound_payment_amount_str
+msgid "Inbound Payments Amount"
+msgstr "Montant des paiements entrants"
 
 #. module: account_usability_akretion
 #: model:ir.model,name:account_usability_akretion.model_account_incoterms
 msgid "Incoterms"
-msgstr ""
+msgstr "Incoterms"
 
 #. module: account_usability_akretion
 #: model:ir.model.fields,help:account_usability_akretion.field_account_move_line__product_barcode
@@ -223,7 +242,7 @@ msgstr "Statistiques des factures"
 #: model:ir.model.fields,field_description:account_usability_akretion.field_account_bank_statement_line__journal_id
 #: model:ir.model.fields,field_description:account_usability_akretion.field_account_move__journal_id
 msgid "Journal"
-msgstr ""
+msgstr "Journal"
 
 #. module: account_usability_akretion
 #: model:ir.model,name:account_usability_akretion.model_account_move
@@ -280,6 +299,16 @@ msgstr "Divers"
 #: model_terms:ir.ui.view,arch_db:account_usability_akretion.view_account_invoice_filter
 msgid "Missing Attachment"
 msgstr "Pièce jointe manquante"
+
+#. module: account_usability_akretion
+#: model_terms:ir.ui.view,arch_db:account_usability_akretion.account_journal_dashboard_kanban_view
+msgid "Outbound Payments"
+msgstr "Paiements sortants"
+
+#. module: account_usability_akretion
+#: model:ir.model.fields,field_description:account_usability_akretion.field_account_journal__outbound_payment_amount_str
+msgid "Outbound Payments Amount"
+msgstr "Montant des paiements sortants"
 
 #. module: account_usability_akretion
 #: model:ir.model,name:account_usability_akretion.model_account_partial_reconcile
@@ -399,12 +428,12 @@ msgstr ""
 #: model:ir.model.fields,field_description:account_usability_akretion.field_account_bank_statement_line__amount_total
 #: model:ir.model.fields,field_description:account_usability_akretion.field_account_move__amount_total
 msgid "Total"
-msgstr ""
+msgstr "Total"
 
 #. module: account_usability_akretion
 #: model_terms:ir.ui.view,arch_db:account_usability_akretion.view_account_journal_search
 msgid "Type"
-msgstr ""
+msgstr "Type"
 
 #. module: account_usability_akretion
 #: model_terms:ir.ui.view,arch_db:account_usability_akretion.view_account_move_line_filter
@@ -436,7 +465,9 @@ msgstr ""
 #. module: account_usability_akretion
 #: model_terms:ir.ui.view,arch_db:account_usability_akretion.view_account_move_reversal
 msgid "You are about to reverse entries that have already been reversed:"
-msgstr "Vous êtes sur le point d'extourner des pièces comptables qui ont déjà été extournées :"
+msgstr ""
+"Vous êtes sur le point d'extourner des pièces comptables qui ont déjà été "
+"extournées :"
 
 #. module: account
 #: model:ir.ui.menu,name:account.menu_finance
