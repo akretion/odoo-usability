@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Copyright 2026 Akretion France (https://www.akretion.com/)
+  @author: Alexis de Lattre <alexis.delattre@akretion.com>
+  License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
+-->
+
+<odoo>
+
+<record id="bank_statement_line_form_reconcile_view" model="ir.ui.view">
+        <field name="model">account.bank.statement.line</field>
+        <field name="inherit_id" ref="account_reconcile_oca.bank_statement_line_form_reconcile_view"/>
+        <field name="arch" type="xml">
+            <label for="manual_move_id" position="before">
+                    <!-- In the module account_reconcile_oca, the button "fully paid" in the "Manual operation" tab
+                        is only displayed when the counter-part move line is linked to an invoice
+                        The goal of the button below is to benefit from the same feature
+                        when the counter-part move line has move_type='entry'
+                        TODO: we could improve the code to have the additional move line
+                        with the suspense account instead of the same account as the move line that
+                        had the partial reconcile -->
+                <button string="Switch from Partial Reconcile to Full Reconcile" type="object" name="button_manual_reference_full_paid" method_args="[1]" invisible="manual_move_type != 'entry' or manual_original_amount == 0" colspan="2"/>
+            </label>
+        </field>
+</record>
+
+</odoo>

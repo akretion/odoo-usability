@@ -11,7 +11,7 @@
     'author': 'Akretion',
     'website': 'https://github.com/akretion/odoo-usability',
     'depends': ['account_reconcile_oca'],
-    'data': [],
+    'data': ["views/account_bank_statement_line.xml"],
     "assets": {
         "web.assets_backend": [
             "account_reconcile_oca_usability_akretion/static/src/js/reconcile_controller_patch.esm.js",
