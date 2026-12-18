@@ -39,12 +39,28 @@ class IrMailServer(models.Model):
         if email_from and message_from != email_from:
             message_from += f" (via {email_from})"
 
+        if mail_server_id:
+            mail_server = self.browse(mail_server_id)
+            smtp_server_log = mail_server.display_name
+        elif smtp_server:
+            smtp_server_log = f"{smtp_server}:{smtp_port}"
+        else:
+            smtp_server_log = "(autoselected)"
         logger.info(
-            "Sending email from '%s' to '%s' Cc '%s' Bcc '%s' with subject '%s'.",
-            message_from,
-            message["To"],
-            message["Cc"],
-            email_bcc,
-            message["Subject"],
+            f"Sending email from '{message_from}' to '{message['To']}' "
+            f"Cc '{message['Cc']}' Bcc '{email_bcc}' "
+            f"with subject '{message['Subject']}' via SMTP server "
+            f"'{smtp_server_log}'."
         )
+        return res
+
+    def _find_mail_server(self, email_from, mail_servers=None):
+        res = super()._find_mail_server(email_from, mail_servers=mail_servers)
+        if res and len(res) == 2:
+            mail_server, email_from = res
+            if mail_server:
+                mail_server_log = f"{mail_server.display_name}"
+            else:
+                mail_server_log = "(none)"
+            logger.info(f"SMTP server '{mail_server_log}' auto-selected with email From '{email_from}'")
         return res
