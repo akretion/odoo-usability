@@ -24,3 +24,4 @@ This module adds the following functions:
 * Add bank Name field on res.partner.bank
 * Partners auto-created for users are Suppliers and not Customers
 * Add write_date on ir.config_parameter
+* Limit the partner tree to 2 levels (a company and its contacts; a company cannot have a parent partner). Set the system parameter ``base_usability_akretion.partner_max_depth`` to ``3`` to allow 3 levels for one legal entity: a company, its establishments (companies placed directly under it) or its contacts, and their own contacts (departments, personal addresses). Any other value means 2.

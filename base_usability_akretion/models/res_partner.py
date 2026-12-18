@@ -5,6 +5,8 @@
 from odoo import models, fields, api
 from odoo.exceptions import ValidationError
 
+PARTNER_MAX_DEPTH_PARAM = 'base_usability_akretion.partner_max_depth'
+
 
 class ResPartner(models.Model):
     _inherit = 'res.partner'
@@ -32,24 +34,69 @@ class ResPartner(models.Model):
                 name_title = ' '.join([title, name_title])
             partner.name_title = name_title
 
+    @api.model
+    def _get_partner_max_depth(self):
+        """Number of levels allowed in the partner tree: 2 (default) or 3.
+
+        Set the system parameter base_usability_akretion.partner_max_depth
+        to 3 to allow, for one legal entity, a company, its establishments
+        (companies directly under it) and their contacts. Any other value
+        means 2.
+        """
+        value = self.env['ir.config_parameter'].sudo().get_param(
+            PARTNER_MAX_DEPTH_PARAM, '2')
+        return 3 if str(value).strip() == '3' else 2
+
     @api.constrains('parent_id', 'is_company')
     def _check_parent_child_partner(self):
-        for partner in self:
-            if partner.parent_id and partner.parent_id.parent_id:
+        max_depth = self._get_partner_max_depth()
+        # Moving a partner or changing its type also moves its descendants:
+        # check them too, archived ones and those the user cannot see included.
+        partners = self.sudo().with_context(active_test=False).search(
+            [('id', 'child_of', self.ids)]) | self.sudo()
+        for partner in partners:
+            parent = partner.parent_id
+            if not parent:
+                continue
+            if max_depth == 2:
+                if parent.parent_id:
+                    raise ValidationError(self.env._(
+                        "Partner '%(partner)s' has a parent partner '%(parent_partner)s' "
+                        "which itself has a parent partner '%(parent_parent_partner)s'. "
+                        "This is not allowed.",
+                        partner=partner.name,
+                        parent_partner=parent.name,
+                        parent_parent_partner=parent.parent_id.name))
+                if partner.is_company:
+                    raise ValidationError(self.env._(
+                        "Partner '%(partner)s' has a parent partner '%(parent_partner)s', "
+                        "so it must be configured as an Individual (configuration as "
+                        "Company is only for parent partners).",
+                        partner=partner.name,
+                        parent_partner=parent.name,
+                        ))
+                continue
+            # 3 levels: company > establishment (company) or contact > contact
+            if parent.parent_id.parent_id:
                 raise ValidationError(self.env._(
-                    "Partner '%(partner)s' has a parent partner '%(parent_partner)s' "
-                    "which itself has a parent partner '%(parent_parent_partner)s'. "
-                    "This is not allowed.",
+                    "Partner '%(partner)s' would be on a fourth level, under "
+                    "'%(parent_partner)s', '%(parent_parent_partner)s' and "
+                    "'%(top_partner)s'. Partners are limited to 3 levels "
+                    "(system parameter %(parameter)s).",
                     partner=partner.name,
-                    parent_partner=partner.parent_id.name,
-                    parent_parent_partner=partner.parent_id.parent_id.name))
-            if partner.parent_id and partner.is_company:
+                    parent_partner=parent.name,
+                    parent_parent_partner=parent.parent_id.name,
+                    top_partner=parent.parent_id.parent_id.name,
+                    parameter=PARTNER_MAX_DEPTH_PARAM))
+            if partner.is_company and (parent.parent_id or not parent.is_company):
                 raise ValidationError(self.env._(
-                    "Partner '%(partner)s' has a parent partner '%(parent_partner)s', "
-                    "so it must be configured as an Individual (configuration as "
-                    "Company is only for parent partners).",
+                    "Partner '%(partner)s' is configured as a Company under "
+                    "'%(parent_partner)s'. A company can only be placed directly "
+                    "under a company which has no parent partner (an establishment "
+                    "under its company); otherwise, it must be configured as an "
+                    "Individual.",
                     partner=partner.name,
-                    parent_partner=partner.parent_id.name,
+                    parent_partner=parent.name,
                     ))
 
     def _display_address(self, without_company=False):
