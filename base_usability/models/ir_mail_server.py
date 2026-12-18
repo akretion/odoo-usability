@@ -22,17 +22,20 @@ class IrMailServer(models.Model):
             self._get_default_bounce_address() or message['From']
         from_rfc2822 = extract_rfc2822_addresses(smtp_from)
         smtp_from = from_rfc2822[-1]
-        mail_server_name = '(auto-selected)'
         if mail_server_id:
             mail_server = self.browse(mail_server_id)
-            mail_server_name = mail_server.display_name
+            smtp_server_log = mail_server.display_name
+        elif smtp_server:
+            smtp_server_log = f"{smtp_server}:{smtp_port}"
+        else:
+            smtp_server_log = "(autoselected)"
         # End copy from native method
         logger.info(
             "Sending email from '%s' to '%s' Cc '%s' Bcc '%s' "
             "with subject '%s' via SMTP server '%s'",
             smtp_from, message.get('To'), message.get('Cc'),
             message.get('Bcc'), message.get('Subject'),
-            mail_server_name)
+            smtp_server_log)
         return super().send_email(
             message, mail_server_id=mail_server_id,
             smtp_server=smtp_server, smtp_port=smtp_port,
@@ -41,5 +44,7 @@ class IrMailServer(models.Model):
             smtp_session=smtp_session)
 
     def _smtp_login(self, connection, smtp_user, smtp_password):
-        logger.info(f"Connecting to SMTP server '{self.display_name}' with login '{smtp_user}'")
+        logger.info(
+            f"Connecting to SMTP server '{self.display_name}' "
+            f"with login '{smtp_user}'")
         return super()._smtp_login(connection, smtp_user, smtp_password)
