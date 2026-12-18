@@ -1,12 +1,13 @@
 [project]
 name = "odoo-addons-akretion-odoo-usability"
-version = "20.0.20261209.0"
+version = "20.0.20261218.0"
 dependencies = [
     "odoo-addon-account_bank_journal_balance==20.0.*",
     "odoo-addon-account_usability_akretion==20.0.*",
     "odoo-addon-base_company_extension==20.0.*",
     "odoo-addon-base_dynamic_list==20.0.*",
     "odoo-addon-base_partner_ref==20.0.*",
+    "odoo-addon-base_profile_akretion==20.0.*",
     "odoo-addon-base_usability_akretion==20.0.*",
     "odoo-addon-stock_product_tree_default==20.0.*",
 ]
