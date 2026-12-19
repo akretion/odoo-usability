@@ -21,17 +21,17 @@
         # REMOVE or FIX BAD NATIVE STUFF
         'disable_odoo_online',  # OCA/server-brand
         'remove_odoo_enterprise',  # OCA/server-brand
-#        'mail_debrand',   # OCA/mail
+        'mail_debranding',   # OCA/server-brand
 #        'partner_disable_gravatar',  # OCA/partner-contact
-#        'base_technical_features',  # OCA/server-ux
+        'base_technical_features',  # OCA/server-ux
         ### WEB
         'web_responsive',  # OCA/web
         'web_environment_ribbon',  # OCA/web
 #       'web_no_bubble',  # OCA/web
         'web_dialog_size',  # OCA/web
-#       'web_chatter_position',  # OCA/web
+        'web_chatter_position',  # OCA/web
         'web_refresher',  # OCA/web
-#       'web_tree_many2one_clickable',  # OCA/web
+        'web_tree_many2one_clickable',  # OCA/web
          ### MISC
         'base_usability_akretion',  # akretion/odoo-usability
 #       'mail_usability_akretion',  # akretion/odoo-usability
