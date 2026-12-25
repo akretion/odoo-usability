@@ -214,3 +214,31 @@ msgstr "TVA :"
 #, python-format
 msgid "Website:"
 msgstr "Site web :"
+
+#. module: base_usability_akretion
+#. odoo-python
+#: code:addons/base_usability_akretion/models/res_partner.py:0
+#, python-format
+msgid "Partner '%(partner)s' has a parent partner '%(parent_partner)s' which itself has a parent partner '%(parent_parent_partner)s'. This is not allowed."
+msgstr "Le contact « %(partner)s » a pour parent « %(parent_partner)s », qui a lui-même pour parent « %(parent_parent_partner)s ». Ce n'est pas autorisé."
+
+#. module: base_usability_akretion
+#. odoo-python
+#: code:addons/base_usability_akretion/models/res_partner.py:0
+#, python-format
+msgid "Partner '%(partner)s' has a parent partner '%(parent_partner)s', so it must be configured as an Individual (configuration as Company is only for parent partners)."
+msgstr "Le contact « %(partner)s » a pour parent « %(parent_partner)s » : il doit être configuré comme Particulier (la configuration Société est réservée aux contacts parents)."
+
+#. module: base_usability_akretion
+#. odoo-python
+#: code:addons/base_usability_akretion/models/res_partner.py:0
+#, python-format
+msgid "Partner '%(partner)s' would be on a fourth level, under '%(parent_partner)s', '%(parent_parent_partner)s' and '%(top_partner)s'. Partners are limited to 3 levels (system parameter %(parameter)s)."
+msgstr "Le contact « %(partner)s » serait au quatrième niveau, sous « %(parent_partner)s », « %(parent_parent_partner)s » et « %(top_partner)s ». Les contacts sont limités à 3 niveaux (paramètre système %(parameter)s)."
+
+#. module: base_usability_akretion
+#. odoo-python
+#: code:addons/base_usability_akretion/models/res_partner.py:0
+#, python-format
+msgid "Partner '%(partner)s' is configured as a Company under '%(parent_partner)s'. A company can only be placed directly under a company which has no parent partner (an establishment under its company); otherwise, it must be configured as an Individual."
+msgstr "Le contact « %(partner)s » est configuré comme Société sous « %(parent_partner)s ». Une société ne peut se placer que directement sous une société sans parent (un établissement sous sa société) ; sinon, elle doit être configurée comme Particulier."
