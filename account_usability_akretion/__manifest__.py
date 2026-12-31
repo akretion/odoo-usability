@@ -1,10 +1,11 @@
 # Copyright 2015-2024 Akretion France (https://www.akretion.com)
 # @author Alexis de Lattre <alexis.delattre@akretion.com>
+# @author Guillaume MASSON <guillaume.masson@akretion.com>
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 
 {
     'name': 'Account Usability',
-    'version': '18.0.1.0.0',
+    'version': '18.0.1.1.0',
     'category': 'Accounting & Finance',
     'license': 'AGPL-3',
     'summary': 'Small usability enhancements in account module',
@@ -40,5 +41,5 @@
     ],
 #    'qweb': ['static/src/xml/account_payment.xml'],
     'installable': True,
-#    "post_init_hook": "post_init_hook",
+    "post_init_hook": "post_init_hook",
 }
